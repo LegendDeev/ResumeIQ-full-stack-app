@@ -1,4 +1,15 @@
-const API_BASE = import.meta.env.VITE_API_BASE || "/api";
+function resolveApiBase() {
+  if (import.meta.env.VITE_API_BASE) {
+    return import.meta.env.VITE_API_BASE.replace(/\/+$/, "");
+  }
+  if (import.meta.env.VITE_API_HOST) {
+    const host = import.meta.env.VITE_API_HOST.replace(/^https?:\/\//, "").replace(/\/+$/, "");
+    return `https://${host}/api`;
+  }
+  return "/api";
+}
+
+const API_BASE = resolveApiBase();
 
 export function getToken() {
   return localStorage.getItem("resumeiq_token");

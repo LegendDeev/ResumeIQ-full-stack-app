@@ -37,6 +37,10 @@ app = FastAPI(
 )
 
 origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
+if settings.frontend_host:
+    host = settings.frontend_host.strip().removeprefix("https://").removeprefix("http://").rstrip("/")
+    if host:
+        origins.append(f"https://{host}")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
