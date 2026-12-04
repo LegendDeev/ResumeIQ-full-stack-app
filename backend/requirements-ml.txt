@@ -1,0 +1,3 @@
+# Optional heavy ML dependencies for Sentence-BERT embeddings (Section 4.3 / 9.1)
+sentence-transformers==3.3.1
+psycopg2-binary==2.9.10
